@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">קשר ישיר</string>
+    <string name="agent_title">הגדרות הסוכן</string>
+    <string name="channel_state">מצב החיבור</string>
+    <string name="channel_messages">הודעות</string>
+    <string name="channel_versions">עדכוני גרסה</string>
+    <string name="connected">מחובר</string>
+    <string name="not_connected">אין כרגע משתתף מחובר</string>
+    <string name="stopped">הסוכן הופסק. פתיחת דירקט מפעילה אותו שוב.</string>
+    <string name="open_direct">פתח את דירקט</string>
+    <string name="new_message">הודעה חדשה</string>
+    <string name="new_messages">הודעות שלא נקראו: %1$d</string>
+    <string name="new_version">יש גרסה חדשה: %1$s</string>
+    <string name="version_line">גרסת האפליקציה: %1$s</string>
+    <string name="update">עדכן</string>
+    <string name="update_loading">מוריד ובודק את הגרסה החדשה…</string>
+    <string name="update_failed">העדכון נכשל. הגרסה הקיימת נשארה.</string>
+    <string name="permission_ok">%1$s: מאושר</string>
+    <string name="permission_missing">%1$s: חסר. %2$s</string>
+    <string name="allow">אשר</string>
+    <string name="p_notices">התראות</string>
+    <string name="p_notices_why">בלעדיו לא תישמע התראה על הודעה.</string>
+    <string name="p_battery">פעולה בלי הגבלת סוללה</string>
+    <string name="p_battery_why">בלעדיו החיבור ייפסק כשהמסך כבוי.</string>
+    <string name="p_open">פתיחה מעל אפליקציות אחרות</string>
+    <string name="p_open_why">בלעדיו הודעה תציג התראה בלבד ולא תפתח את דירקט.</string>
+    <string name="p_install">התקנת עדכונים</string>
+    <string name="p_install_why">בלעדיו לא ניתן לעדכן את האפליקציה מתוכה.</string>
+    <string name="soak_start">התחל מדידת יציבות חדשה</string>
+    <string name="soak_none">אין מדידת יציבות פעילה</string>
+    <string name="soak_text">משך המדידה: %1$s\nהדף פעל: %2$s\nהיה משתתף מחובר: %3$s\nההפסקה הארוכה ביותר של הדף: %4$s\nההפסקה הארוכה ביותר בחיבור: %5$s\nניתוקים: %6$d · הפעלות מחדש: %7$d\nהקפאה ארוכה ביותר: %8$s</string>
+    <string name="stop">הפסק את הסוכן</string>
+    <string name="stop_why">בזמן שהסוכן מופסק לא מתקבלות הודעות.</string>
+    <string name="file_saved">הקובץ נשמר בתיקיית ההורדות</string>
+    <string name="file_failed">שמירת הקובץ נכשלה</string>
+    <string name="file_busy">קובץ אחר עדיין נשמר</string>
+    <string name="ok">אישור</string>
+    <string name="cancel">ביטול</string>
+</resources>

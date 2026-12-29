@@ -1,0 +1,9 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    // the versions that are already on the build computer, so that the build needs no download
+    configurations.classpath.resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-stdlib:2.1.21', 'org.jetbrains.kotlin:kotlin-reflect:2.0.21'
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.21'
+    }
+}

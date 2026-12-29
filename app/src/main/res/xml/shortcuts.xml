@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="agent" android:icon="@drawable/ic_app" android:shortcutShortLabel="@string/agent_title">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="il.galker.direct" android:targetClass="il.galker.direct.AgentActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,54 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+// the release workflow passes the version; a local build is marked by the version code 1
+def code = (project.findProperty('versionCode') ?: '1') as int
+def name = project.findProperty('versionName') ?: project.property('direct.versionBase') + '.0-local'
+def keystore = System.getenv('DIRECT_KEYSTORE_FILE')
+
+android {
+    namespace 'il.galker.direct'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'il.galker.direct'
+        minSdk 30
+        targetSdk 35
+        versionCode code
+        versionName name
+        buildConfigField 'String', 'RELEASE_URL', "\"${project.property('direct.releaseUrl')}\""
+    }
+    signingConfigs {
+        if (keystore) release {
+            storeFile file(keystore)
+            storePassword System.getenv('DIRECT_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('DIRECT_KEY_ALIAS')
+            keyPassword System.getenv('DIRECT_KEY_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (keystore) signingConfig signingConfigs.release
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    dependenciesInfo { includeInApk false; includeInBundle false }
+    // sources that are tested on the owner's computer only
+    if (project.hasProperty('localTests')) sourceSets.test.java.srcDir project.property('localTests')
+    testOptions {
+        unitTests.all {
+            systemProperty 'vectors', System.getProperty('vectors') ?: ''
+            outputs.upToDateWhen { false }
+            testLogging { events 'failed', 'skipped'; exceptionFormat 'full' }
+        }
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
