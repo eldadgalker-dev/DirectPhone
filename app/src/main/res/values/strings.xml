@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">קשר ישיר</string>
+    <string name="app_name">Direct</string>
     <string name="agent_title">הגדרות הסוכן</string>
     <string name="channel_state">מצב החיבור</string>
     <string name="channel_messages">הודעות</string>
@@ -25,6 +25,8 @@
     <string name="p_battery_why">בלעדיו החיבור ייפסק כשהמסך כבוי.</string>
     <string name="p_open">פתיחה מעל אפליקציות אחרות</string>
     <string name="p_open_why">בלעדיו הודעה תציג התראה בלבד ולא תפתח את דירקט.</string>
+    <string name="p_open_blocked">אם האפשרות חסומה: נסה קודם לאשר אותה, ואז פתח את פרטי האפליקציה, הקש על שלוש הנקודות למעלה, בחר "אפשר הגדרות מוגבלות" וחזור לכאן.</string>
+    <string name="app_page">פרטי האפליקציה</string>
     <string name="p_install">התקנת עדכונים</string>
     <string name="p_install_why">בלעדיו לא ניתן לעדכן את האפליקציה מתוכה.</string>
     <string name="soak_start">התחל מדידת יציבות חדשה</string>

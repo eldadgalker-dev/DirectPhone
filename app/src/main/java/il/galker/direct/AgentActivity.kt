@@ -80,6 +80,8 @@ class AgentActivity : Activity() {
                 go(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, mine))
             },
             permission(Settings.canDrawOverlays(this), R.string.p_open, R.string.p_open_why) { go(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, mine)) },
+            // the system blocks this one for an app that did not come from a store, until the user allows it on the page of the app
+            if (Settings.canDrawOverlays(this)) Line("") else Line(getString(R.string.p_open_blocked), R.string.app_page) { go(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, mine)) },
             permission(packageManager.canRequestPackageInstalls(), R.string.p_install, R.string.p_install_why) { go(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, mine)) },
             when {
                 v == null -> Line(getString(R.string.version_line, BuildConfig.VERSION_NAME))

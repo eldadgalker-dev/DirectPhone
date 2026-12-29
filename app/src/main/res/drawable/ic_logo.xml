@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the 64 units of the page's logo fill the visible 72 of the 108 units of an adaptive icon; the lines run on to the edge -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="18" android:translateY="18" android:scaleX="1.125" android:scaleY="1.125">
+        <group android:pivotX="32" android:pivotY="41" android:scaleY="0.5556">
+            <path android:pathData="M5,41a27,27 0,1 0,54 0a27,27 0,1 0,-54 0z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="radial" android:centerX="32" android:centerY="41" android:gradientRadius="27" android:startColor="#E616303A" android:endColor="#0016303A" />
+                </aapt:attr>
+            </path>
+        </group>
+        <path android:strokeColor="#EBFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round"
+            android:pathData="M-16,7L0,8Q32,9 64,8L80,7M-16,16L0,19Q32,25 64,19L80,16M-16,23L0,31Q32,47 64,31L80,23M-16,36L0,44Q32,60 64,44L80,36M-16,53L0,56Q32,61 64,56L80,53" />
+        <path android:strokeColor="#EBFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round"
+            android:pathData="M5,-16L7,0Q11,34 6,64L4,80M15,-16L19,0Q27,38 18,64L13,80M32,-16V80M49,-16L45,0Q37,38 46,64L51,80M59,-16L57,0Q53,34 58,64L60,80" />
+        <path android:strokeColor="#E6F3F7" android:strokeWidth="0.8" android:pathData="M17.5,31a14.5,14.5 0,1 0,29 0a14.5,14.5 0,1 0,-29 0z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="radial" android:centerX="28.52" android:centerY="25.78" android:gradientRadius="21.75">
+                    <item android:offset="0" android:color="#CFE6EE" />
+                    <item android:offset="0.55" android:color="#7FA9B6" />
+                    <item android:offset="1" android:color="#2F505B" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>
