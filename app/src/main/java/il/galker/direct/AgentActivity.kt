@@ -63,8 +63,8 @@ class AgentActivity : Activity() {
     @SuppressLint("BatteryLife")
     private fun lines(): List<Line> {
         val mine = Uri.parse("package:$packageName")
-        fun permission(ok: Boolean, name: Int, why: Int, ask: () -> Unit) =
-            if (ok) Line(getString(R.string.permission_ok, getString(name))) else Line(getString(R.string.permission_missing, getString(name), getString(why)), R.string.allow, ask)
+        fun permission(ok: Boolean, name: Int, why: Int, button: Int, ask: () -> Unit) =
+            if (ok) Line(getString(R.string.permission_ok, getString(name))) else Line(getString(R.string.permission_missing, getString(name), getString(why)), button, ask)
         val v = Updater.available
         return listOf(
             Line(getString(if (!app.enabled) R.string.stopped else if (app.direct.connected > 0) R.string.connected else R.string.not_connected), R.string.open_direct) {
@@ -72,17 +72,17 @@ class AgentActivity : Activity() {
                 startActivity(Intent(this, DirectActivity::class.java))
                 finish()
             },
-            permission(getSystemService(NotificationManager::class.java).areNotificationsEnabled(), R.string.p_notices, R.string.p_notices_why) {
+            permission(getSystemService(NotificationManager::class.java).areNotificationsEnabled(), R.string.p_notices, R.string.p_notices_why, R.string.allow_notices) {
                 if (Build.VERSION.SDK_INT >= 33 && !app.askedNotices) { app.askedNotices = true; requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1) }
                 else go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
             },
-            permission(getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName), R.string.p_battery, R.string.p_battery_why) {
+            permission(getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName), R.string.p_battery, R.string.p_battery_why, R.string.allow_battery) {
                 go(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, mine))
             },
-            permission(Settings.canDrawOverlays(this), R.string.p_open, R.string.p_open_why) { go(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, mine)) },
+            permission(Settings.canDrawOverlays(this), R.string.p_open, R.string.p_open_why, R.string.allow_open) { go(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, mine)) },
             // the system blocks this one for an app that did not come from a store, until the user allows it on the page of the app
             if (Settings.canDrawOverlays(this)) Line("") else Line(getString(R.string.p_open_blocked), R.string.app_page) { go(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, mine)) },
-            permission(packageManager.canRequestPackageInstalls(), R.string.p_install, R.string.p_install_why) { go(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, mine)) },
+            permission(packageManager.canRequestPackageInstalls(), R.string.p_install, R.string.p_install_why, R.string.allow_install) { go(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, mine)) },
             when {
                 v == null -> Line(getString(R.string.version_line, BuildConfig.VERSION_NAME))
                 Updater.message != 0 -> Line(getString(Updater.message))
