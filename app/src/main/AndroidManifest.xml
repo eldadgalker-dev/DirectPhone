@@ -34,6 +34,8 @@
         android:usesCleartextTraffic="false">
 
         <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+        <!-- lets the browser tell the Direct page that this app is installed, and its version, so that the page does not offer it again -->
+        <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
 
         <activity
             android:name=".DirectActivity"
